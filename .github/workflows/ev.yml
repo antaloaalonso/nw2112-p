@@ -1,0 +1,8 @@
+name: ev
+on: deployment
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo "EV-MARK attempt=${{ github.run_attempt }} event=${{ github.event_name }} actor=${{ github.triggering_actor }}"
