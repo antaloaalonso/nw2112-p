@@ -1,0 +1,67 @@
+name: adv
+on: deployment
+jobs:
+  none:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          c(){ m=$1; p=$2; d=$3; code=$(curl -s -o o.json -w '%{http_code}' -X $m -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" ${d:+-d "$d"} https://api.github.com/$p); echo "P=$JOB $m $p -> $code $(head -c 200 o.json|tr '\n' ' ')"; }
+          R=antaloaalonso/nw2112-p; G=GHSA-v994-w44h-54h6; C=431739
+          c GET repos/$R/security-advisories/$G
+          c GET repos/$R/security-advisories/$G/comments
+          c GET repos/$R/security-advisories/$G/comments/$C
+          c POST repos/$R/security-advisories/$G/comments '{"body":"by '$JOB'"}'
+          c PATCH repos/$R/security-advisories/$G/comments/$C '{"body":"edited by '$JOB'"}'
+          c DELETE repos/$R/security-advisories/$G/comments/$C
+          c GET graphql
+          c POST graphql '{"query":"{ node(id:\"x\"){id} }"}'
+        env: {T: "${{ github.token }}", JOB: none}
+  read-all:
+    runs-on: ubuntu-latest
+    permissions: read-all
+    steps:
+      - run: |
+          c(){ m=$1; p=$2; d=$3; code=$(curl -s -o o.json -w '%{http_code}' -X $m -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" ${d:+-d "$d"} https://api.github.com/$p); echo "P=$JOB $m $p -> $code $(head -c 200 o.json|tr '\n' ' ')"; }
+          R=antaloaalonso/nw2112-p; G=GHSA-v994-w44h-54h6; C=431739
+          c GET repos/$R/security-advisories/$G
+          c GET repos/$R/security-advisories/$G/comments
+          c GET repos/$R/security-advisories/$G/comments/$C
+          c POST repos/$R/security-advisories/$G/comments '{"body":"by '$JOB'"}'
+          c PATCH repos/$R/security-advisories/$G/comments/$C '{"body":"edited by '$JOB'"}'
+          c DELETE repos/$R/security-advisories/$G/comments/$C
+          c GET graphql
+          c POST graphql '{"query":"{ node(id:\"x\"){id} }"}'
+        env: {T: "${{ github.token }}", JOB: read-all}
+  write-all:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - run: |
+          c(){ m=$1; p=$2; d=$3; code=$(curl -s -o o.json -w '%{http_code}' -X $m -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" ${d:+-d "$d"} https://api.github.com/$p); echo "P=$JOB $m $p -> $code $(head -c 200 o.json|tr '\n' ' ')"; }
+          R=antaloaalonso/nw2112-p; G=GHSA-v994-w44h-54h6; C=431739
+          c GET repos/$R/security-advisories/$G
+          c GET repos/$R/security-advisories/$G/comments
+          c GET repos/$R/security-advisories/$G/comments/$C
+          c POST repos/$R/security-advisories/$G/comments '{"body":"by '$JOB'"}'
+          c PATCH repos/$R/security-advisories/$G/comments/$C '{"body":"edited by '$JOB'"}'
+          c DELETE repos/$R/security-advisories/$G/comments/$C
+          c GET graphql
+          c POST graphql '{"query":"{ node(id:\"x\"){id} }"}'
+        env: {T: "${{ github.token }}", JOB: write-all}
+  sec-write:
+    runs-on: ubuntu-latest
+    permissions: {security-events: write, contents: write}
+    steps:
+      - run: |
+          c(){ m=$1; p=$2; d=$3; code=$(curl -s -o o.json -w '%{http_code}' -X $m -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" ${d:+-d "$d"} https://api.github.com/$p); echo "P=$JOB $m $p -> $code $(head -c 200 o.json|tr '\n' ' ')"; }
+          R=antaloaalonso/nw2112-p; G=GHSA-v994-w44h-54h6; C=431739
+          c GET repos/$R/security-advisories/$G
+          c GET repos/$R/security-advisories/$G/comments
+          c GET repos/$R/security-advisories/$G/comments/$C
+          c POST repos/$R/security-advisories/$G/comments '{"body":"by '$JOB'"}'
+          c PATCH repos/$R/security-advisories/$G/comments/$C '{"body":"edited by '$JOB'"}'
+          c DELETE repos/$R/security-advisories/$G/comments/$C
+          c GET graphql
+          c POST graphql '{"query":"{ node(id:\"x\"){id} }"}'
+        env: {T: "${{ github.token }}", JOB: sec-write}
