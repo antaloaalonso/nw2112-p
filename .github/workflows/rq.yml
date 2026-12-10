@@ -1,0 +1,12 @@
+name: rq
+on: deployment_status
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    permissions: {checks: write}
+    steps:
+      - run: |
+          echo "RQ-MARK"
+          curl -s -X POST -w ' %{http_code}\n' -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/check-suites/$CS/rerequest
+          curl -s -X POST -w ' %{http_code}\n' -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/actions/runs/$RID/rerun
+        env: {T: "${{ github.token }}", CS: "131094661292", RID: "48494637513"}
